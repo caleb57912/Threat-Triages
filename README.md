@@ -20,6 +20,7 @@ What remains is the **methodology**: the type of alert, the behaviors observed, 
 ## What These Cases Demonstrate
 
 - Alert triage in **SentinelOne** (Behavioral AI, storyline / process tree analysis, Deep Visibility)
+- Email header analysis in **Microsoft 365** (SPF, DKIM, DMARC, ARC, composite authentication) behind a third-party gateway
 - Mapping and challenging **MITRE ATT&CK** detections against observed evidence
 - Telling apart true positives, false positives, and noisy-but-benign software
 - Risk-based decision making and documenting accepted risk
@@ -30,6 +31,7 @@ What remains is the **methodology**: the type of alert, the behaviors observed, 
 | Date | Case | Tooling | Verdict |
 |---|---|---|---|
 | Nov 2026 | [System optimizer flagged as ransomware by Behavioral AI](cases/2026-11-system-optimizer-behavioral-ai-false-positive.md) | SentinelOne EDR | False Positive |
+| Nov 2026 | [Legitimate vendor email quarantined: DMARC fail explained by ARC](cases/2026-11-email-gateway-arc-dmarc-quarantine-false-positive.md) | INKY, Microsoft 365 | False Positive |
 
 ## Structure
 
