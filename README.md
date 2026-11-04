@@ -31,7 +31,7 @@ What remains is the **methodology**: the type of alert, the behaviors observed, 
 | Date | Case | Tooling | Verdict |
 |---|---|---|---|
 | Nov 2026 | [System optimizer flagged as ransomware by Behavioral AI](cases/2026-11-system-optimizer-behavioral-ai-false-positive.md) | SentinelOne EDR | False Positive |
-| Nov 2026 | [Legitimate vendor email quarantined: DMARC fail explained by ARC](cases/2026-11-email-gateway-arc-dmarc-quarantine-false-positive.md) | INKY, Microsoft 365 | False Positive |
+| Nov 2026 | [Legitimate vendor email quarantined: DMARC fail explained by ARC](cases/2026-11-email-gateway-arc-dmarc-quarantine-false-positive.md) | INKY, Microsoft 365, Exchange Online PowerShell | False Positive |
 
 ## Structure
 

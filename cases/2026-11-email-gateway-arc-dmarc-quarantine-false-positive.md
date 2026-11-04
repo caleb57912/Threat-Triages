@@ -1,10 +1,10 @@
 # Legitimate Vendor Email Quarantined: DMARC Fail Explained by ARC
 
 **Date:** November 2026
-**Tooling:** INKY (third-party email security), Microsoft 365 / Exchange Online, Microsoft Defender for Office 365 (quarantine)
-**Detection type:** Policy (sender block list) enforced through an Exchange transport rule
+**Tooling:** INKY (third-party email security), Microsoft 365 / Exchange Online, Microsoft Defender for Office 365 (quarantine), Exchange Online PowerShell
+**Detection type:** Policy (user-level sender block in the gateway) enforced through an Exchange transport rule
 **Initial classification:** Quarantined; Microsoft 365 reported DMARC fail, DKIM fail, SPF permerror
-**Verdict:** False Positive (legitimate reply in an existing business thread)
+**Verdict:** False Positive. Root cause: a user's personal block on a legitimate vendor address in the gateway.
 
 ## Alert Overview
 
@@ -18,16 +18,18 @@ The quarantine details in Microsoft 365 made it look worse than that:
 - **Composite authentication:** Pass
 - **Threats:** None
 
-A DMARC failure on an external sender looks like spoofing. The question was whether the authentication results were real or a side effect of the mail flow.
+A DMARC failure on an external sender looks like spoofing. Two questions needed answers: were the authentication failures real, and where was the block coming from?
 
 ## Environment (generalized)
 
-- Microsoft 365 tenant with a third-party API/inline email security gateway
+- Microsoft 365 tenant with a third-party inline email security gateway
 - Mail flow: **Internet → Microsoft 365 → gateway → back to Microsoft 365 → mailbox**
 - A transport rule quarantines messages based on headers the gateway stamps
-- The sender's domain sends through Google Workspace
+- The vendor sends personal mail through Google Workspace and marketing through a bulk email service provider (ESP), both from the **same address**
 
 ## Investigation
+
+### Part 1: Authentication
 
 **1. Rebuilding the mail path from the headers**
 
@@ -65,32 +67,62 @@ So the sender's domain really does have a malformed SPF record. Their mail only 
 - The gateway's phishing score was low while its spam confidence was at the maximum. That pattern fits a block-list policy, not a phishing detection.
 - On the final hop, Microsoft 365 marked the message as spam before content filtering (`SFV:SKS`). That's the transport rule enforcing the gateway's verdict.
 
-**6. Context checks**
+### Part 2: Finding the block
 
-- `In-Reply-To` and `References` pointed to message IDs from the recipient organization's own Exchange tenant, which means a real reply in an existing thread.
-- The sender's timezone offset matched the vendor's region.
-- No links or attachments were flagged as threats.
+**6. Ruling out each layer**
+
+| Layer | Check | Result |
+|---|---|---|
+| Gateway message view | Verdict banner | "Sender has been **manually blocked**" |
+| Gateway message view | Allow/Block Lists tab | Empty; it only shows actions taken *from* that message |
+| Other recipients on the thread | Gateway message search | Delivered, so the block was specific to one user |
+| Outlook Junk Email blocked senders | `Get-MailboxJunkEmailConfiguration` | No match |
+| Gateway user profile | Personal block list | **Sender address found**, the root cause |
+
+Checking whether the other recipients got their copies was the fastest way to tell an org-level block from a per-user one.
+
+**7. Scope: other messages caught by the same block**
+
+A search by sender found more quarantined messages from the same vendor to the same user, going back about four weeks. Two had been released before without anyone tracing the cause:
+
+| Message | First-pass auth | Second-pass auth | Composite auth | Notes |
+|---|---|---|---|---|
+| Thread reply (Google Workspace) | All pass | SPF permerror, DKIM fail, DMARC fail | **Pass** (reason 130, ARC) | The original ticket |
+| Calendar invite (Google Calendar) | All pass | SPF permerror, **DKIM pass, DMARC pass** | Pass | The body was not modified, so DKIM survived. DMARC needs only one aligned pass. |
+| Marketing newsletter (ESP) | SPF pass (ESP IP), DKIM pass (`d=` vendor domain), DMARC pass, `compauth=pass reason=100` | SPF softfail, DKIM fail, DMARC fail | **Fail** (reason 001), labeled "Spoof external domain" | **No ARC headers** on this message, so nothing could override the failure |
+
+The newsletter was released before its headers were reviewed, and it looked dangerous at first: an ESP envelope sender, a spoof detection, and composite authentication failing. The full headers showed the vendor had set up DKIM for its own domain with the ESP and everything passed at the first hop. The spoof label came only from the gateway breaking DKIM on a message it hadn't ARC-sealed.
+
+**8. Probable origin of the block**
+
+The vendor uses the same address for newsletters and for real correspondence. The most likely story is that the user blocked the newsletters, and the block also caught the vendor's replies about an active booking.
 
 ## Verdict & Reasoning
 
-**False Positive.** The message was fully authenticated at the original hop. The DMARC failure was caused by the gateway modifying the message and relaying it from its own IPs, and Microsoft 365 corrected for that through ARC. The quarantine was a block-list policy decision, not a detection of malicious content.
+**False Positive.** Every message was fully authenticated at the first hop. The failures shown at the last hop came from the gateway changing messages and relaying them from its own IPs. The quarantines were caused by a user's personal block, not by any detection of malicious content.
 
 ## Accepted Risk
 
-The block-list entry existed for a reason that wasn't fully documented (possibly a past user report). Releasing the message was accepted because authentication was clean at the source, the reply belonged to a verified ongoing thread, and no threats were found.
+The newsletter was released before its headers were reviewed. Review afterwards confirmed it was authenticated at the source, came from a known ESP campaign with a valid one-click unsubscribe, and pointed its reply address at the real sender, so no cleanup was needed. If it had been bad, the response would have been to purge it from the mailbox (Explorer → Take action, or Compliance Search purge) and check URL clicks.
 
 ## Response / Disposition
 
-- Removed the sender block-list entry in the email gateway
-- Released the message from quarantine to the recipient
-- Recommended telling the vendor that their SPF record has an invalid mechanism. It's hidden today only because their primary sending service matches before the error.
-- Noted for the environment: a third-party gateway in the mail path makes raw SPF, DKIM, and DMARC results in Microsoft 365 unreliable. Read `compauth` and the ARC chain before calling something spoofed.
+- Removed the sender from the user's personal block list in the gateway
+- Released the legitimate held messages
+- Advised the user to unsubscribe from unwanted newsletters instead of blocking a sender they also do business with
+- Recommended telling the vendor their SPF record has an invalid mechanism
+- Raised the inconsistent ARC sealing with the gateway vendor. Unsealed messages that the gateway modifies show up as spoofs in Microsoft 365.
 
 ## Lessons Learned
 
-- **Don't stop at "DMARC fail."** With a gateway that changes messages, the last hop's authentication results describe the gateway, not the sender.
+- **Don't stop at "DMARC fail."** With a gateway that changes messages, the last hop's authentication results describe the gateway, not the sender. Find the first-pass `Authentication-Results-Original` / `ARC-Authentication-Results i=2` before judging.
 - **Read headers bottom-up and follow the ARC instances.** Each `i=` shows what authentication looked like at that point in the path.
-- **Learn the `compauth` reason codes.** `reason=130` means ARC overrode a DMARC failure; `1xx` means explicit authentication passed.
+- **Learn the `compauth` reason codes.** `100` means explicit pass, `130` means ARC overrode a DMARC failure, and `001` means implicit fail.
+- **ARC only helps when it's applied.** One gateway, two messages: the sealed one passed composite auth and the unsealed one was flagged as a spoof.
 - **SPF stops at the first match.** A broken record can pass for one sending IP and permerror for another.
-- **Separate who made the decision from who enforced it.** Microsoft quarantined the message, but the verdict came from the gateway's policy.
-- **ARC vs. Enhanced Filtering:** Enhanced Filtering for Connectors only restores the original sending IP for SPF. ARC also covers DKIM breakage caused by message modification, which is why it was the mechanism that mattered here.
+- **DMARC needs only one aligned pass.** If the gateway leaves the body alone, as it did with the calendar invite, DKIM survives and DMARC passes even with SPF broken.
+- **Separate who made the decision from who enforced it.** Microsoft quarantined the messages, but the verdict came from the gateway's policy.
+- **Check other recipients first.** It immediately tells a per-user block from an org-wide one.
+- **Trace the cause before releasing repeat quarantines.** Earlier releases fixed the symptom while the block kept catching new mail.
+- **Review before release.** Read the headers first, even for a sender who looks familiar.
+- **Exchange Online PowerShell from a technician workstation:** an elevated session under a different local admin breaks WAM sign-in, old PowerShellGet 1.0.0.1 needs `-AllowClobber`, and a Documents folder redirected to a sync client can break module loading. A normal user session with `Import-Module` avoided all three.
