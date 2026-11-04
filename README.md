@@ -1,0 +1,39 @@
+# Threat Triages
+
+Real-world endpoint security alert triages from my work in IT operations. Each case walks through how I investigated an EDR detection, what evidence I weighed, how I reached a verdict, and what I took away from it.
+
+## Confidentiality & Sanitization
+
+Everything here is written to be **safe to share publicly**. Protecting the organizations and people I support comes first.
+
+Before anything is published, it is stripped of:
+
+- Organization, client, site, and tenant names
+- Hostnames, usernames, and any personal information
+- IP addresses, domains, and network details
+- Console URLs, alert IDs, storyline IDs, and other tenant-specific identifiers
+- File hashes or artifacts that originate from a client environment
+- Screenshots and raw exports (these never leave the work environment)
+
+What remains is the **methodology**: the type of alert, the behaviors observed, the reasoning, and the outcome. Dates are limited to month and year. No case contains information that could identify where it happened.
+
+## What These Cases Demonstrate
+
+- Alert triage in **SentinelOne** (Behavioral AI, storyline / process tree analysis, Deep Visibility)
+- Mapping and challenging **MITRE ATT&CK** detections against observed evidence
+- Telling apart true positives, false positives, and noisy-but-benign software
+- Risk-based decision making and documenting accepted risk
+- Clear incident write-ups for both technical and non-technical readers
+
+## Cases
+
+| Date | Case | Tooling | Verdict |
+|---|---|---|---|
+| Nov 2026 | [System optimizer flagged as ransomware by Behavioral AI](cases/2026-11-system-optimizer-behavioral-ai-false-positive.md) | SentinelOne EDR | False Positive |
+
+## Structure
+
+```
+cases/        One write-up per triage
+_template.md  The format every case follows
+```
