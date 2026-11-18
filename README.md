@@ -23,6 +23,7 @@ What remains is the **methodology**: the type of alert, the behaviors observed, 
 - Email header analysis in **Microsoft 365** (SPF, DKIM, DMARC, ARC, composite authentication) behind a third-party gateway
 - Mapping and challenging **MITRE ATT&CK** detections against observed evidence
 - Telling apart true positives, false positives, and noisy-but-benign software
+- EDR health troubleshooting: rebuilding timelines across System, MsiInstaller, and SentinelOne logs, and remediating remotely through RMM
 - Risk-based decision making and documenting accepted risk
 - Clear incident write-ups for both technical and non-technical readers
 
@@ -32,6 +33,7 @@ What remains is the **methodology**: the type of alert, the behaviors observed, 
 |---|---|---|---|
 | Nov 2026 | [System optimizer flagged as ransomware by Behavioral AI](cases/2026-11-system-optimizer-behavioral-ai-false-positive.md) | SentinelOne EDR | False Positive |
 | Nov 2026 | [Legitimate vendor email quarantined: DMARC fail explained by ARC](cases/2026-11-email-gateway-arc-dmarc-quarantine-false-positive.md) | INKY, Microsoft 365, Exchange Online PowerShell | False Positive |
+| Nov 2026 | [SentinelOne agent left disabled by an interrupted upgrade](cases/2026-11-sentinelone-agent-disabled-interrupted-upgrade.md) | SentinelOne EDR, Datto RMM, Windows Event Logs | Benign (no tampering) |
 
 ## Structure
 
