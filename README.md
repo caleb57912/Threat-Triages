@@ -36,6 +36,7 @@ What remains is the **methodology**: the type of alert, the behaviors observed, 
 | Nov 2026 | [Legitimate vendor email quarantined: DMARC fail explained by ARC](cases/2026-11-email-gateway-arc-dmarc-quarantine-false-positive.md) | INKY, Microsoft 365, Exchange Online PowerShell | False Positive |
 | Nov 2026 | [SentinelOne agent left disabled by an interrupted upgrade](cases/2026-11-sentinelone-agent-disabled-interrupted-upgrade.md) | SentinelOne EDR, Datto RMM, Windows Event Logs | Benign (no tampering) |
 | Nov 2026 | [Fake "Geek Squad" renewal invoice: callback phishing from a compromised tenant](cases/2026-11-geek-squad-callback-phishing-true-positive.md) | INKY, Microsoft 365 / EOP, Exchange Online PowerShell | True Positive |
+| Nov 2026 | [Fake PDF utility caught by reputation before it ran](cases/2026-11-fake-pdf-utility-reputation-true-positive.md) | SentinelOne EDR, OneDrive | True Positive |
 
 ## Structure
 
