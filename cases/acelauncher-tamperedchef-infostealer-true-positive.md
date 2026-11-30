@@ -1,6 +1,5 @@
 # AceLauncher (TamperedChef / EvilAI): Fake Manual Finder Turned Infostealer
 
-**Date:** November 2026
 **Tooling:** SentinelOne EDR (Behavioral AI, Event Search), Datto RMM (PowerShell components)
 **Detection type:** Behavioral AI, dynamic
 **Initial classification:** High severity, Suspicious confidence (Detect policy, not mitigated)
@@ -20,7 +19,7 @@ The site's policy was set to **Detect**, so nothing was mitigated automatically.
 ## Investigation
 
 **1. Signer and attribution**
-The signer matched a November 2025 public analysis (ASTRA Labs) that ties AceLauncher to the **TamperedChef / EvilAI** malvertising operation. That operation pushes fake manual-finder and PDF utilities through search ads; the apps work at first and later turn on infostealer behavior. The certificate has been **revoked**, which explains why SentinelOne listed a publisher but marked the file Not Signed.
+The signer matched a public analysis (ASTRA Labs) that ties AceLauncher to the **TamperedChef / EvilAI** malvertising operation. That operation pushes fake manual-finder and PDF utilities through search ads; the apps work at first and later turn on infostealer behavior. The certificate has been **revoked**, which explains why SentinelOne listed a publisher but marked the file Not Signed.
 
 **2. Behaviors in the alert**
 

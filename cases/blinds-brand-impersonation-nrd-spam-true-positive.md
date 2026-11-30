@@ -1,6 +1,5 @@
 # "3 Day Blinds" Offer: One Newly Registered Domain, Six Rotating Lures
 
-**Date:** November 2026
 **Tooling:** INKY (third-party email security), Microsoft 365 / Exchange Online Protection (EOP), RDAP / WHOIS
 **Detection type:** Content / reputation (EOP high-confidence phish; gateway Phishing Content and Newly Registered Domain)
 **Initial classification:** EOP: SCL 9, high-confidence phish (`CAT:HPHISH`). Gateway: Phishing Content, Newly Registered Domain

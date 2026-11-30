@@ -1,6 +1,5 @@
 # Fake PDF Utility Caught by Reputation Before It Ran
 
-**Date:** November 2026
 **Tooling:** SentinelOne EDR (Reputation engine, Deep Visibility), OneDrive
 **Detection type:** Static / reputation
 **Initial classification:** Malicious, Ransomware (automatically killed and quarantined)
@@ -40,7 +39,7 @@ There was no business reason for a loose executable in Downloads from an unknown
 
 ## Accepted Risk
 
-The investigation relied on Deep Visibility showing no execution. If telemetry for the endpoint had been incomplete, the "never ran" conclusion would be weaker. (A later case showed that telemetry gaps happen, so it's worth confirming the query returns other activity from the same host.)
+The investigation relied on Deep Visibility showing no execution. If telemetry for the endpoint had been incomplete, the "never ran" conclusion would be weaker. (Telemetry gaps do happen, so it's worth confirming the query returns other activity from the same host.)
 
 ## Response / Disposition
 

@@ -1,6 +1,5 @@
 # OneBrowser Updater: Browser Hijacker Removed Across All Profiles
 
-**Date:** November 2026
 **Tooling:** SentinelOne EDR (Reputation engine), VirusTotal, Datto RMM (PowerShell components)
 **Detection type:** Static / reputation
 **Initial classification:** Malicious, Ransomware (automatically killed and quarantined)

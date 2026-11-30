@@ -1,6 +1,5 @@
 # System Optimizer Flagged as Ransomware by Behavioral AI
 
-**Date:** November 2026
 **Tooling:** SentinelOne EDR (Behavioral AI, Dynamic detection, Detect-only policy)
 **Software:** CCleaner 7 (background service)
 **Initial classification:** Ransomware, Suspicious confidence

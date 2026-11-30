@@ -1,6 +1,5 @@
 # "DLL Hijacking" Alert on the RMM Agent Caused by a Leftover Update File
 
-**Date:** November 2026
 **Tooling:** SentinelOne EDR (Behavioral AI), Datto RMM (PowerShell components, agent logs)
 **Detection type:** Behavioral AI, dynamic ("Application was hijacked by a suspicious DLL")
 **Initial classification:** Ransomware, Critical, confidence Suspicious

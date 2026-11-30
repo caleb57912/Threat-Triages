@@ -1,6 +1,5 @@
 # <Short case title>
 
-**Date:** <Month Year>
 **Tooling:** <EDR / SIEM / etc.>
 **Detection type:** <Static / Behavioral / Rule>
 **Initial classification:** <Vendor classification and confidence>

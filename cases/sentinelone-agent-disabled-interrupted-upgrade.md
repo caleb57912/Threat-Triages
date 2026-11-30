@@ -1,6 +1,5 @@
 # SentinelOne Agent Left Disabled by an Interrupted Upgrade
 
-**Date:** November 2026
 **Tooling:** SentinelOne EDR, Datto RMM (PowerShell components), Windows Event Logs
 **Detection type:** Agent health (EDR service stopped)
 **Initial classification:** Possible EDR tampering
