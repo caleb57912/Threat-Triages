@@ -39,6 +39,7 @@ What remains is the **methodology**: the type of alert, the behaviors observed, 
 | Nov 2026 | [Fake PDF utility caught by reputation before it ran](cases/2026-11-fake-pdf-utility-reputation-true-positive.md) | SentinelOne EDR, OneDrive | True Positive |
 | Nov 2026 | [OneBrowser updater: browser hijacker removed across all profiles](cases/2026-11-onebrowser-updater-pup-true-positive.md) | SentinelOne EDR, VirusTotal, Datto RMM | True Positive (PUP) |
 | Nov 2026 | [AceLauncher (TamperedChef / EvilAI): fake manual finder turned infostealer](cases/2026-11-acelauncher-tamperedchef-infostealer-true-positive.md) | SentinelOne EDR, Datto RMM | True Positive (Infostealer) |
+| Nov 2026 | ["DLL hijacking" alert on the RMM agent caused by a leftover update file](cases/2026-11-rmm-agent-stale-update-file-dll-hijack-false-positive.md) | SentinelOne EDR, Datto RMM | False Positive |
 
 ## Structure
 
