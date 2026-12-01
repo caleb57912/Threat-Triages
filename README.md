@@ -26,6 +26,7 @@ What remains is the **methodology**: the type of alert, the behaviors observed, 
 - Remediating per-user malware across every profile with reusable **Datto RMM** PowerShell components
 - EDR health troubleshooting: rebuilding timelines across System, MsiInstaller, and SentinelOne logs, and remediating remotely through RMM
 - Risk-based decision making and documenting accepted risk
+- Turning repeated triage work into reusable analysis checklists
 - Clear incident write-ups for both technical and non-technical readers
 
 ## Cases
@@ -42,9 +43,16 @@ What remains is the **methodology**: the type of alert, the behaviors observed, 
 | ["DLL hijacking" alert on the RMM agent caused by a leftover update file](cases/rmm-agent-stale-update-file-dll-hijack-false-positive.md) | SentinelOne EDR, Datto RMM | False Positive |
 | ["3 Day Blinds" offer: one newly registered domain, six rotating lures](cases/blinds-brand-impersonation-nrd-spam-true-positive.md) | INKY, Microsoft 365 / EOP, RDAP | True Positive |
 
+## Playbooks
+
+| Playbook | Purpose |
+|---|---|
+| [Email Analysis Checklist](playbooks/email-analysis-checklist.md) | Step-by-step checklist for deciding whether an email is legitimate, spam, or malicious, with common reasoning traps |
+
 ## Structure
 
 ```
 cases/        One write-up per triage
+playbooks/    Reusable checklists for repeatable analysis
 _template.md  The format every case follows
 ```
