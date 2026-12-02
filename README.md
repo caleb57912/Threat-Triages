@@ -1,6 +1,6 @@
 # Threat Triages
 
-Real-world endpoint security alert triages from my work in IT operations. Each case walks through how I investigated an EDR detection, what evidence I weighed, how I reached a verdict, and what I took away from it.
+Real-world security alert triages from my work in IT operations, and the SOPs and runbooks I built from them. Each case walks through how I investigated a detection, what evidence I weighed, how I reached a verdict, and what I took away from it.
 
 ## Confidentiality & Sanitization
 
@@ -26,7 +26,7 @@ What remains is the **methodology**: the type of alert, the behaviors observed, 
 - Remediating per-user malware across every profile with reusable **Datto RMM** PowerShell components
 - EDR health troubleshooting: rebuilding timelines across System, MsiInstaller, and SentinelOne logs, and remediating remotely through RMM
 - Risk-based decision making and documenting accepted risk
-- Turning repeated triage work into reusable analysis checklists
+- Turning real incidents into **SOPs and runbooks** other techs can follow without help
 - Clear incident write-ups for both technical and non-technical readers
 
 ## Cases
@@ -43,16 +43,29 @@ What remains is the **methodology**: the type of alert, the behaviors observed, 
 | ["DLL hijacking" alert on the RMM agent caused by a leftover update file](cases/rmm-agent-stale-update-file-dll-hijack-false-positive.md) | SentinelOne EDR, Datto RMM | False Positive |
 | ["3 Day Blinds" offer: one newly registered domain, six rotating lures](cases/blinds-brand-impersonation-nrd-spam-true-positive.md) | INKY, Microsoft 365 / EOP, RDAP | True Positive |
 
-## Playbooks
+## SOPs & Runbooks
 
-| Playbook | Purpose |
+Standard operating procedures written from cases in this repo. When an investigation exposes a gap (a step that was missed, a tool error, a judgment call a newer tech would get wrong), the fix goes into a runbook so the next person doesn't repeat it.
+
+How they're built:
+
+- **Written from real incidents.** Each step reflects something that actually happened during a triage, including the mistakes and how they were recovered from.
+- **Actionable.** Every step says where to click, what to enter, and what result is a red flag. Explanations stay short; traps are listed separately.
+- **No AI or premium licensing required.** Every step can be done by hand with the email gateway, built-in Microsoft 365 portals, or free web tools. PowerShell is used only where no portal option exists, with the values a tech must fill in called out at the top.
+- **Split by phase.** Analysis (reaching a verdict) and response (acting on it) are separate runbooks, so a tech can hand off at the verdict.
+- **Troubleshooting included.** Known tool errors hit during real incidents are listed with their fixes.
+- **Sanitized.** Same rules as the cases: no client names, users, domains, or identifiers. Examples use placeholder values.
+- **Reviewed and revised.** Runbooks are walked through by a working tech and updated when a step is unclear, too deep, or doesn't match the tools in use.
+
+| Runbook | Purpose |
 |---|---|
-| [Email Analysis Checklist](playbooks/email-analysis-checklist.md) | Step-by-step checklist for deciding whether an email is legitimate, spam, or malicious, with common reasoning traps |
+| [Email Analysis Runbook](playbooks/email-analysis-runbook.md) | Release gate and step-by-step analysis to reach a verdict on a suspicious email, using INKY, M365 portals, and free web tools |
+| [Email Response Runbook](playbooks/email-response-runbook.md) | Actions after the verdict: block, purge, compromise checks, SPF/DMARC hardening, and close-out |
 
 ## Structure
 
 ```
 cases/        One write-up per triage
-playbooks/    Reusable checklists for repeatable analysis
+playbooks/    SOPs and runbooks built from the cases
 _template.md  The format every case follows
 ```
