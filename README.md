@@ -61,6 +61,7 @@ How they're built:
 |---|---|
 | [Email Analysis Runbook](playbooks/email-analysis-runbook.md) | Release gate and step-by-step analysis to reach a verdict on a suspicious email, using INKY, M365 portals, and free web tools |
 | [Email Response Runbook](playbooks/email-response-runbook.md) | Actions after the verdict: block, purge, compromise checks, SPF/DMARC hardening, and close-out |
+| [SentinelOne Suspicious File Runbook](playbooks/sentinelone-suspicious-file-runbook.md) | Source, file-structure and execution checks for suspicious-document alerts, with a Datto RMM download-source component and a sandboxed PDF check |
 
 ## Structure
 
