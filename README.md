@@ -20,11 +20,12 @@ What remains is the **methodology**: the type of alert, the behaviors observed, 
 ## What These Cases Demonstrate
 
 - Alert triage in **SentinelOne** (Behavioral AI, Reputation, storyline / process tree analysis, Deep Visibility)
-- Email header analysis in **Microsoft 365** (SPF, DKIM, DMARC, ARC, composite authentication) behind a third-party gateway, including callback phishing (TOAD) from compromised legitimate tenants
+- Email header analysis in **Microsoft 365** (SPF, DKIM, DMARC, ARC, composite authentication) behind a third-party gateway, including callback phishing (TOAD) from compromised legitimate tenants, self-addressed domain spoofing, OAuth consent phishing
 - Mapping and challenging **MITRE ATT&CK** detections against observed evidence
 - Telling apart true positives, false positives, and noisy-but-benign software, including PUP vs. infostealer calls, and reading the detection engine before trusting a classification label
 - Remediating per-user malware across every profile with reusable **Datto RMM** PowerShell components
 - EDR health troubleshooting: rebuilding timelines across System, MsiInstaller, and SentinelOne logs, and remediating remotely through RMM
+- Incident recovery: purging a mistakenly released phish with Purview compliance search on a tenant without Defender
 - Risk-based decision making and documenting accepted risk
 - Turning real incidents into **SOPs and runbooks** other techs can follow without help
 - Clear incident write-ups for both technical and non-technical readers
@@ -43,6 +44,7 @@ What remains is the **methodology**: the type of alert, the behaviors observed, 
 | ["DLL hijacking" alert on the RMM agent caused by a leftover update file](cases/rmm-agent-stale-update-file-dll-hijack-false-positive.md) | SentinelOne EDR, Datto RMM | False Positive |
 | ["3 Day Blinds" offer: one newly registered domain, six rotating lures](cases/blinds-brand-impersonation-nrd-spam-true-positive.md) | INKY, Microsoft 365 / EOP, RDAP | True Positive |
 | ["Critical Ransomware" alert that was a blocklisted data-harvesting app](cases/zoominfo-contact-contributor-blocklist-pua-true-positive.md) | SentinelOne EDR, Datto RMM | True Positive (PUA) |
+| [Self-addressed spoofs from rented VPSes: fake DocuSign and OAuth phishing campaign](cases/self-addressed-spoof-phishing-campaign-true-positive.md) | Microsoft 365 / EOP, INKY, Microsoft Purview | True Positive |
 
 ## SOPs & Runbooks
 
