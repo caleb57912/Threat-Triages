@@ -22,7 +22,7 @@ What remains is the **methodology**: the type of alert, the behaviors observed, 
 - Alert triage in **SentinelOne** (Behavioral AI, Reputation, storyline / process tree analysis, Deep Visibility)
 - Email header analysis in **Microsoft 365** (SPF, DKIM, DMARC, ARC, composite authentication) behind a third-party gateway, including callback phishing (TOAD) from compromised legitimate tenants
 - Mapping and challenging **MITRE ATT&CK** detections against observed evidence
-- Telling apart true positives, false positives, and noisy-but-benign software, including PUP vs. infostealer calls
+- Telling apart true positives, false positives, and noisy-but-benign software, including PUP vs. infostealer calls, and reading the detection engine before trusting a classification label
 - Remediating per-user malware across every profile with reusable **Datto RMM** PowerShell components
 - EDR health troubleshooting: rebuilding timelines across System, MsiInstaller, and SentinelOne logs, and remediating remotely through RMM
 - Risk-based decision making and documenting accepted risk
@@ -42,6 +42,7 @@ What remains is the **methodology**: the type of alert, the behaviors observed, 
 | [AceLauncher (TamperedChef / EvilAI): fake manual finder turned infostealer](cases/acelauncher-tamperedchef-infostealer-true-positive.md) | SentinelOne EDR, Datto RMM | True Positive (Infostealer) |
 | ["DLL hijacking" alert on the RMM agent caused by a leftover update file](cases/rmm-agent-stale-update-file-dll-hijack-false-positive.md) | SentinelOne EDR, Datto RMM | False Positive |
 | ["3 Day Blinds" offer: one newly registered domain, six rotating lures](cases/blinds-brand-impersonation-nrd-spam-true-positive.md) | INKY, Microsoft 365 / EOP, RDAP | True Positive |
+| ["Critical Ransomware" alert that was a blocklisted data-harvesting app](cases/zoominfo-contact-contributor-blocklist-pua-true-positive.md) | SentinelOne EDR, Datto RMM | True Positive (PUA) |
 
 ## SOPs & Runbooks
 
