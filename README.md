@@ -21,7 +21,7 @@ What remains is the **methodology**: the type of alert, the behaviors observed, 
 
 - Alert triage in **SentinelOne** (Behavioral AI, Reputation, storyline / process tree analysis, Deep Visibility)
 - Email header analysis in **Microsoft 365** (SPF, DKIM, DMARC, ARC, composite authentication) behind a third-party gateway, including callback phishing (TOAD) from compromised legitimate tenants, self-addressed domain spoofing, OAuth consent phishing, and decoding sender-side link rewrites
-- Sign-in investigation in **Microsoft Entra ID**: session ID and token analysis, Conditional Access results, and recognizing iCloud Private Relay egress behind location alerts
+- Sign-in investigation in **Microsoft Entra ID**: session ID and token analysis, Conditional Access results, and recognizing iCloud Private Relay egress behind location alerts, plus reading Smart Lockout error codes and diffing MFA method changes to rule out account takeover
 - Mapping and challenging **MITRE ATT&CK** detections against observed evidence
 - Telling apart true positives, false positives, and noisy-but-benign software, including PUP vs. infostealer calls, and reading the detection engine before trusting a classification label
 - Remediating per-user malware across every profile with reusable **Datto RMM** PowerShell components
@@ -48,6 +48,7 @@ What remains is the **methodology**: the type of alert, the behaviors observed, 
 | [Self-addressed spoofs from rented VPSes: fake DocuSign and OAuth phishing campaign](cases/self-addressed-spoof-phishing-campaign-true-positive.md) | Microsoft 365 / EOP, INKY, Microsoft Purview | True Positive |
 | ["Misleading link" on a partner forward caused by the partner's own link rewriter](cases/partner-forward-sophos-rewritten-link-false-positive.md) | INKY, Microsoft 365 | False Positive |
 | [Account locked for an out-of-state sign-in that was the user's own iPhone on iCloud Private Relay](cases/icloud-private-relay-location-lockout-false-positive.md) | Microsoft Entra ID, Conditional Access, Microsoft 365 / EOP, INKY | False Positive |
+| [Credential attack after a fake "Quarantine" sign-in page, stopped by Smart Lockout](cases/m365-credential-attack-smart-lockout-blocked-true-positive.md) | Microsoft Entra ID (sign-in and audit logs), Microsoft 365 | True Positive (attempt blocked) |
 
 ## SOPs & Runbooks
 
