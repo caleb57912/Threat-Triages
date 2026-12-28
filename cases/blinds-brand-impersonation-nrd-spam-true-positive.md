@@ -30,7 +30,7 @@ Pivoting on the **sender domain** in the gateway turned up five more messages to
 | 5 | "See what switching could mean for you" | Generic plan switching |
 | 6 | Black Friday "up to 38% off your plan" | Seasonal plan discount |
 
-All six came from the same address, with matching From and Reply-To, sent through Amazon SES and a marketing ESP. Both of the user's addresses (her primary and a short alias) were on the list. That points to a purchased or brokered list, not a signup.
+All six came from the same address, with matching From and Reply-To, sent through Amazon SES and a marketing ESP. More than one of the user's addresses was on the list. That points to a purchased or brokered list, not a signup.
 
 **2. Strongest single indicator**
 
@@ -64,7 +64,7 @@ The links weren't followed live. They were inspected from the preview and raw HT
 
 ## Response / Disposition
 
-- **Declined the release request.** Told the user that if she wants the deal, she should go to the brand's own website directly.
+- **Declined the release request.** Told the user to go to the brand's own website directly if they want the deal.
 - Left all six messages in quarantine
 - Recommended blocking the sender domain in the EOP Tenant Allow/Block List and the gateway block list, plus a tenant-wide Threat Explorer / message trace for the domain
 - Watch for the same lures from new domains, since operations like this rotate domains often

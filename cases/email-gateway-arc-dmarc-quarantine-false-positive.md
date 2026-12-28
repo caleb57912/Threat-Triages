@@ -7,7 +7,7 @@
 
 ## Alert Overview
 
-A user reported a missing reply from an external hospitality vendor in an ongoing booking thread. The message was in Microsoft 365 quarantine under a transport rule that enforces the email security gateway's verdict. The gateway labeled the sender as blocked.
+A user reported a missing reply from an external vendor in an ongoing email thread. The message was in Microsoft 365 quarantine under a transport rule that enforces the email security gateway's verdict. The gateway labeled the sender as blocked.
 
 The quarantine details in Microsoft 365 made it look worse than that:
 
@@ -94,7 +94,7 @@ The newsletter was released before its headers were reviewed, and it looked dang
 
 **8. Probable origin of the block**
 
-The vendor uses the same address for newsletters and for real correspondence. The most likely story is that the user blocked the newsletters, and the block also caught the vendor's replies about an active booking.
+The vendor uses the same address for newsletters and for real correspondence. The most likely story is that the user blocked the newsletters, and the block also caught the vendor's replies in an active thread.
 
 ## Verdict & Reasoning
 

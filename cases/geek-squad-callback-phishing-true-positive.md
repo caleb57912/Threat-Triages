@@ -17,13 +17,13 @@ Microsoft quarantined the message before it reached the gateway. The gateway's o
 
 - Microsoft 365 tenant with a third-party inline email security gateway
 - Mail flow: **Internet → Microsoft 365 (EOP) → gateway → back to Microsoft 365 → mailbox**
-- Small business with users who regularly get vendor invoices and booking confirmations, which makes a billing lure believable
+- Users regularly get vendor invoices, which makes a billing lure believable
 
 ## Investigation
 
 **1. The sender has nothing to do with the brand**
 
-The `From` address was an individual user mailbox on a foreign educational institution's domain, hosted on Google Workspace. Nothing about the sender connects it to the retailer the email impersonates. The display name was the person's name, not the brand. The attacker didn't even try to spoof the brand at the envelope level.
+The `From` address was an individual user mailbox on an unrelated organization's domain, hosted on Google Workspace. Nothing about the sender connects it to the retailer the email impersonates. The display name was the person's name, not the brand. The attacker didn't even try to spoof the brand at the envelope level.
 
 **2. Authentication: "pass" does not mean trustworthy**
 
@@ -43,7 +43,7 @@ This is why attackers use compromised legitimate tenants instead of spoofing: th
 
 **4. Header inconsistency**
 
-The `Date` header carried a **+0600** offset. The sender domain's country is UTC+2. The timestamp lined up with the actual receive time, so the offset reflects the sending client's system clock, not the domain's location. A compromised account operated from somewhere else fits that.
+The `Date` header carried a UTC offset that doesn't match the sender domain's country. The timestamp lined up with the actual receive time, so the offset reflects the sending client's system clock, not the domain's location. A compromised account operated from somewhere else fits that.
 
 **5. Microsoft's verdict**
 
@@ -64,7 +64,7 @@ The `Date` header carried a **+0600** offset. The sender domain's country is UTC
 
 ## Accepted Risk
 
-No organizational impact was found, but whether the user called the number before asking for the release could only be confirmed by asking her. A release request on a fake billing email can mean the user is already worried about the charge. If she had called, the case would have escalated to a possible remote-access compromise: check the endpoint for remote-support tools, reset credentials, and have her contact her bank.
+No organizational impact was found, but whether the user called the number before asking for the release could only be confirmed by asking them. A release request on a fake billing email can mean the user is already worried about the charge. If they had called, the case would have escalated to a possible remote-access compromise: check the endpoint for remote-support tools, reset credentials, and have them contact their bank.
 
 ## Response / Disposition
 

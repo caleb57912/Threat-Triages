@@ -60,7 +60,7 @@ An S1 upgrade disables protection and services first, swaps the files, and then 
 ## Accepted Risk
 
 - The MSI logged a deferred restart after the repair. The agent reported no reboot required and was fully protected, so the reboot was scheduled for a convenient time instead of forced.
-- The S1 log also showed a passphrase-validated uninstall attempt during the outage window. It did not complete, but it should be confirmed with the support team. An uninstall with a valid passphrase is exactly what an attacker with console access would try.
+- Always confirm who started any uninstall attempt logged during an outage window, even one that didn't complete. A valid passphrase doesn't prove it was authorized.
 
 ## Response / Disposition
 

@@ -100,7 +100,7 @@ FINDINGS
 - [what the evidence shows]
 
 ACTION
-- [what you did] at [time] CST
+- [what you did] at [time, time zone]
 ```
 
 **Client summary** (for the client's point of contact, no jargon)
@@ -129,7 +129,7 @@ Thanks,
 | "All counts are 0, so it's clean." | Check "File read" first. 0 bytes means nothing was checked. |
 | "Quarantine, then find the source." | Quarantine removes the download stamp. Run the component first. |
 | "Quarantined, so it's done." | OneDrive and Dropbox re-sync it; other recipients still have the email. |
-| "A real hotel name means a real booking." | Attackers use real names on purpose. |
+| "A real company name means a real email." | Attackers use real names on purpose. |
 
 ## Appendix A: PDF check (Windows Sandbox)
 

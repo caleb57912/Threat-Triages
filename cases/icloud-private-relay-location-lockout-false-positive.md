@@ -7,7 +7,7 @@
 
 ## Alert Overview
 
-A third-party SOC disabled a user's Microsoft 365 account after a sign-in geolocated to "Francisco, Indiana", a location the user had no connection to. While scoping it, I also found a quarantined email in the user's message trace that was sent "from" the user's own address to themselves with an HR theme ("New Year, Updated Employee Information"). Together they looked like a compromised mailbox being used to phish.
+A third-party SOC disabled a user's Microsoft 365 account after a sign-in geolocated to a town in Indiana, a location the user had no connection to. While scoping it, I also found a quarantined email in the user's message trace that was sent "from" the user's own address to themselves with an HR theme. Together they looked like a compromised mailbox being used to phish.
 
 ## Environment (generalized)
 
@@ -22,7 +22,7 @@ A third-party SOC disabled a user's Microsoft 365 account after a sign-in geoloc
 2. **The self-addressed email.** Headers showed it came from a rented VPS at ColoCrossing, with SPF softfail, no DKIM, DMARC fail and composite auth fail. It was marked inbound (`DIR:INB`), INKY tagged it as outside mail, and EOP scored it SCL 9 / high-confidence phish after detonation and quarantined it. From, To and Return-Path were all the user's address, which the attacker sets. It was an inbound spoof, not mail the account sent, and it matched an earlier self-addressed spoof campaign against the same tenant.
 3. **Who signed in.** Every sign-in in question used the **Apple Internet Accounts** application (iOS Mail and Calendar) against Exchange Online, from an iPhone on the same iOS version. MFA showed as "previously satisfied by claim in the token": a mail client refreshing a token it already had, not a new interactive sign-in.
 4. **The session ID.** The earliest flagged sign-in, from the day before the lock, and every failed retry after the lock (error `50057`, account disabled) carried the **same session ID**. One continuous session across every "location" is one device. An attacker replaying a stolen token would show up as a new session, IP range or device. The Safari build bumped one minor version between days, which fits a routine iOS update.
-5. **The IPs.** The "Indiana" sign-ins came from ASN 13335 (Cloudflare) and a later one showed "Phoenix, Arizona" from ASN 54113 (Fastly). Both prefixes are published **iCloud Private Relay** egress ranges. Geo-IP places them at relay points of presence, not where the user is, and they can change between requests.
+5. **The IPs.** The "Indiana" sign-ins came from ASN 13335 (Cloudflare) and a later one showed a different state from ASN 54113 (Fastly). Both prefixes are published **iCloud Private Relay** egress ranges. Geo-IP places them at relay points of presence, not where the user is, and they can change between requests.
 6. **Conditional Access results.** MFA: success. The US-only block: not applied, because the relay exit geolocated to the US. Microsoft's risky sign-in policy: not applied, since Entra didn't rate it risky. A traveler exception policy was present but disabled.
 7. **Compromise checklist.** I ran the full checklist anyway, because the spoof and the lock arrived together: outbound message trace, external and mailbox-level forwarding, inbox and Sweep rules, auto-replies, delegates, roles, new accounts, global admins, sent and recoverable deleted items, add-ins and signature links. All clean.
 
@@ -40,7 +40,7 @@ False positive. The "out-of-state" sign-ins were the user's own iPhone Mail app 
 - Password reset, sessions revoked, MFA re-registration required, then the account was unlocked
 - User asked to remove and re-add the work account on the iPhone so Mail stops retrying its revoked token
 - Spoofed email left in quarantine
-- Recommended moving the domain's DMARC policy from quarantine to reject, and SPF from `~all` to `-all`, so self-addressed spoofs are rejected at the edge
+- Recommended enforcing DMARC reject and SPF hard fail, so self-addressed spoofs are rejected at the edge
 - Asked the SOC to treat iCloud Private Relay ASNs as low-confidence for location alerts
 - Flagged the disabled traveler exception policy so the client can enable or remove it
 
