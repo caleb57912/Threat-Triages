@@ -1,9 +1,9 @@
 # Legitimate Vendor Email Quarantined: DMARC Fail Explained by ARC
 
-**Tooling:** INKY (third-party email security), Microsoft 365 / Exchange Online, Microsoft Defender for Office 365 (quarantine), Exchange Online PowerShell
-**Detection type:** Policy (user-level sender block in the gateway) enforced through an Exchange transport rule
-**Initial classification:** Quarantined; Microsoft 365 reported DMARC fail, DKIM fail, SPF permerror
-**Verdict:** False Positive. Root cause: a user's personal block on a legitimate vendor address in the gateway.
+- **Tooling:** INKY (third-party email security), Microsoft 365 / Exchange Online, Microsoft Defender for Office 365 (quarantine), Exchange Online PowerShell
+- **Detection type:** Policy (user-level sender block in the gateway) enforced through an Exchange transport rule
+- **Initial classification:** Quarantined; Microsoft 365 reported DMARC fail, DKIM fail, SPF permerror
+- **Verdict:** False Positive. Root cause: a user's personal block on a legitimate vendor address in the gateway.
 
 ## Alert Overview
 

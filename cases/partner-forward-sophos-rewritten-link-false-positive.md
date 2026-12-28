@@ -1,9 +1,9 @@
 # "Misleading Link" on a Partner Forward Caused by the Partner's Own Link Rewriter
 
-**Tooling:** INKY, Microsoft 365, base64 decoding
-**Detection type:** Email gateway rules (First-Time Sender, Misleading Link)
-**Initial classification:** Caution, delivered with a warning banner
-**Verdict:** False Positive
+- **Tooling:** INKY, Microsoft 365, base64 decoding
+- **Detection type:** Email gateway rules (First-Time Sender, Misleading Link)
+- **Initial classification:** Caution, delivered with a warning banner
+- **Verdict:** False Positive
 
 ## Alert Overview
 

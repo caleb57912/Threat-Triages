@@ -5,7 +5,7 @@ Runbook for SentinelOne "Suspicious threat" alerts on a document (.pdf, Office, 
 **Ground rules**
 
 - Never open the file. Never upload it to VirusTotal; search by hash only.
-- Analyse retrieved files only in Windows Sandbox (network and clipboard off). Never extract them into OneDrive or Dropbox folders.
+- Analyze retrieved files only in Windows Sandbox (network and clipboard off). Never extract them into OneDrive or Dropbox folders.
 - Hash exclusions only, never path.
 - Alert email times are UTC; the S1 console shows local time.
 
@@ -36,7 +36,7 @@ If it came by email, record from INKY: sender, domain, SPF/DKIM/DMARC result, an
 
 1. VirusTotal: search the SHA256 (no upload). "Not found" is normal for new or user-made files.
 2. S1 threat > Retrieve file. Save the zip to `C:\Analysis\In` and extract it with 7-Zip.
-3. In Windows Sandbox, run the PDF check (Appendix A). Confirm the "File read" line shows the file's size.
+3. In Windows Sandbox, run the PDF check ([Appendix A](#appendix-a-pdf-check-windows-sandbox)). Confirm the "File read" line shows the file's size.
 4. Delete everything in `C:\Analysis\In` when done.
 
 | Result | Means |

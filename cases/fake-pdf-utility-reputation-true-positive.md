@@ -1,9 +1,9 @@
 # Fake PDF Utility Caught by Reputation Before It Ran
 
-**Tooling:** SentinelOne EDR (Reputation engine, Deep Visibility), OneDrive
-**Detection type:** Static / reputation
-**Initial classification:** Malicious, Ransomware (automatically killed and quarantined)
-**Verdict:** True Positive: fake PDF tool from a malvertising campaign, delivered but never run
+- **Tooling:** SentinelOne EDR (Reputation engine, Deep Visibility), OneDrive
+- **Detection type:** Static / reputation
+- **Initial classification:** Malicious, Ransomware (automatically killed and quarantined)
+- **Verdict:** True Positive: fake PDF tool from a malvertising campaign, delivered but never run
 
 ## Alert Overview
 
@@ -17,20 +17,25 @@ SentinelOne's Reputation engine flagged an executable named like `PDFSparkWare_<
 ## Investigation
 
 **1. Why OneDrive was the parent process**
+
 The Downloads folder syncs to OneDrive. When the file was written to disk, OneDrive was the process that wrote it. Each time SentinelOne quarantined the local copy, OneDrive saw a missing file and downloaded it again from the cloud, which caused the next alert. That's the four alerts in two seconds. OneDrive wasn't compromised. It was syncing.
 
 **2. Confidence level**
+
 This was a Reputation detection at **Malicious** confidence, not a Suspicious behavioral detection. The verdict came from the file's identity, not from a heuristic about what it did.
 
 **3. Signer and naming**
+
 - The file named a publisher (a company with "Crypto" in its name), but its **signature failed verification**.
 - A crypto company publishing a PDF tool makes no sense.
 - A product name plus a random number in the filename is the pattern used by the fake PDF tool malvertising campaigns (TamperedChef / AppSuite-style): search ads for "free PDF editor" that lead to installers which later turn on malicious features.
 
 **4. Did it run?**
+
 Deep Visibility showed **no process events** for the hash. The file reached the disk but was never executed.
 
 **5. Business need**
+
 There was no business reason for a loose executable in Downloads from an unknown publisher.
 
 ## Verdict & Reasoning

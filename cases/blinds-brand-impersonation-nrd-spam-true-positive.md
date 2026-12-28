@@ -1,9 +1,9 @@
 # "3 Day Blinds" Offer: One Newly Registered Domain, Six Rotating Lures
 
-**Tooling:** INKY (third-party email security), Microsoft 365 / Exchange Online Protection (EOP), RDAP / WHOIS
-**Detection type:** Content / reputation (EOP high-confidence phish; gateway Phishing Content and Newly Registered Domain)
-**Initial classification:** EOP: SCL 9, high-confidence phish (`CAT:HPHISH`). Gateway: Phishing Content, Newly Registered Domain
-**Verdict:** True Positive: affiliate lead-generation spam campaign with brand impersonation, sent from a throwaway domain
+- **Tooling:** INKY (third-party email security), Microsoft 365 / Exchange Online Protection (EOP), RDAP / WHOIS
+- **Detection type:** Content / reputation (EOP high-confidence phish; gateway Phishing Content and Newly Registered Domain)
+- **Initial classification:** EOP: SCL 9, high-confidence phish (`CAT:HPHISH`). Gateway: Phishing Content, Newly Registered Domain
+- **Verdict:** True Positive: affiliate lead-generation spam campaign with brand impersonation, sent from a throwaway domain
 
 ## Alert Overview
 
@@ -33,20 +33,25 @@ Pivoting on the **sender domain** in the gateway turned up five more messages to
 All six came from the same address, with matching From and Reply-To, sent through Amazon SES and a marketing ESP. Both of the user's addresses (her primary and a short alias) were on the list. That points to a purchased or brokered list, not a signup.
 
 **2. Strongest single indicator**
+
 The same sender claimed to be both 3 Day Blinds and Budget Blinds, which compete directly. No legitimate sender represents both. Add lawsuit, vision benefits, and plan-switching offers and the pattern is clear: an affiliate network rotating lures over one throwaway domain.
 
 **3. Domain age**
+
 RDAP showed the domain was registered about **10 days before the first message**, through a budget registrar, with Cloudflare nameservers and the registrant redacted. The gateway's domain-age figure on the second message matched. Its figure on the first message didn't, because that message never reached the gateway (EOP quarantined it first), which also explains why the gateway flagged the second message as a "First-Time Sender."
 
 **4. Authentication passed**
+
 SPF, DKIM (signed by both the sending domain and Amazon SES), and DMARC all passed, with `compauth=pass reason=100`. That only proves the throwaway domain authorized its own SES account. It says nothing about the brand in the display name.
 
 **5. Reputation**
+
 - EOP on the first message: `SCL:9`, `SFV:SPM`, `CAT:HPHISH`
 - Gateway: suspicious WHOIS combination, newly registered domain, Microsoft spam verdict
 - No public footprint for the domain. The same BOGO blinds lure has been seen from rotating throwaway domains for years.
 
 **6. Borrowed credibility**
+
 The footer carried what looked like real license numbers and a physical address, copied from the brand to look legitimate.
 
 ## Verdict & Reasoning

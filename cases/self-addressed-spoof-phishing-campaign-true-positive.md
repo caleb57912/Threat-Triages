@@ -1,9 +1,9 @@
 # Self-Addressed Spoofs from Rented VPSes: Fake DocuSign and OAuth Phishing Campaign
 
-**Tooling:** Microsoft 365 / EOP, INKY, Microsoft Purview (compliance search), Exchange Online PowerShell
-**Detection type:** Email filter verdict (high-confidence phish) and gateway rules
-**Initial classification:** High-confidence phish, quarantined
-**Verdict:** True Positive (credential / OAuth phishing campaign)
+- **Tooling:** Microsoft 365 / EOP, INKY, Microsoft Purview (compliance search), Exchange Online PowerShell
+- **Detection type:** Email filter verdict (high-confidence phish) and gateway rules
+- **Initial classification:** High-confidence phish, quarantined
+- **Verdict:** True Positive (credential / OAuth phishing campaign)
 
 ## Alert Overview
 

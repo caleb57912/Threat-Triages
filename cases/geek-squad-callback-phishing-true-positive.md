@@ -1,9 +1,9 @@
 # Fake "Geek Squad" Renewal Invoice: Callback Phishing from a Compromised Tenant
 
-**Tooling:** INKY (third-party email security), Microsoft 365 / Exchange Online Protection (EOP), Microsoft Defender for Office 365 (quarantine, Tenant Allow/Block List), Exchange Online PowerShell
-**Detection type:** Content / reputation (EOP high-confidence phish filtering; gateway phishing, first-time sender, and spam heuristics)
-**Initial classification:** EOP: SCL 8, high-confidence phish (`CAT:HPHISH`). Gateway: Malicious (Phishing Content, First-Time Sender, Spam Content)
-**Verdict:** True Positive. Callback phishing (TOAD, telephone-oriented attack delivery)
+- **Tooling:** INKY (third-party email security), Microsoft 365 / Exchange Online Protection (EOP), Microsoft Defender for Office 365 (quarantine, Tenant Allow/Block List), Exchange Online PowerShell
+- **Detection type:** Content / reputation (EOP high-confidence phish filtering; gateway phishing, first-time sender, and spam heuristics)
+- **Initial classification:** EOP: SCL 8, high-confidence phish (`CAT:HPHISH`). Gateway: Malicious (Phishing Content, First-Time Sender, Spam Content)
+- **Verdict:** True Positive. Callback phishing (TOAD, telephone-oriented attack delivery)
 
 ## Alert Overview
 
