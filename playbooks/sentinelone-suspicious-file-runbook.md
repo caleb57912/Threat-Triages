@@ -5,7 +5,7 @@ Runbook for SentinelOne "Suspicious threat" alerts on a document (.pdf, Office, 
 **Ground rules**
 
 - Never open the file. Never upload it to VirusTotal; search by hash only.
-- Analyse retrieved files only in Windows Sandbox (network and clipboard off). Never extract them into OneDrive or Dropbox folders.
+- Analyze retrieved files only in Windows Sandbox (network and clipboard off). Never extract them into OneDrive or Dropbox folders.
 - Hash exclusions only, never path.
 - Alert email times are UTC; the S1 console shows local time.
 
@@ -36,7 +36,7 @@ If it came by email, record from INKY: sender, domain, SPF/DKIM/DMARC result, an
 
 1. VirusTotal: search the SHA256 (no upload). "Not found" is normal for new or user-made files.
 2. S1 threat > Retrieve file. Save the zip to `C:\Analysis\In` and extract it with 7-Zip.
-3. In Windows Sandbox, run the PDF check (Appendix A). Confirm the "File read" line shows the file's size.
+3. In Windows Sandbox, run the PDF check ([Appendix A](#appendix-a-pdf-check-windows-sandbox)). Confirm the "File read" line shows the file's size.
 4. Delete everything in `C:\Analysis\In` when done.
 
 | Result | Means |
@@ -100,7 +100,7 @@ FINDINGS
 - [what the evidence shows]
 
 ACTION
-- [what you did] at [time] CST
+- [what you did] at [time, time zone]
 ```
 
 **Client summary** (for the client's point of contact, no jargon)
@@ -129,7 +129,7 @@ Thanks,
 | "All counts are 0, so it's clean." | Check "File read" first. 0 bytes means nothing was checked. |
 | "Quarantine, then find the source." | Quarantine removes the download stamp. Run the component first. |
 | "Quarantined, so it's done." | OneDrive and Dropbox re-sync it; other recipients still have the email. |
-| "A real hotel name means a real booking." | Attackers use real names on purpose. |
+| "A real company name means a real email." | Attackers use real names on purpose. |
 
 ## Appendix A: PDF check (Windows Sandbox)
 

@@ -1,13 +1,13 @@
 # Legitimate Vendor Email Quarantined: DMARC Fail Explained by ARC
 
-**Tooling:** INKY (third-party email security), Microsoft 365 / Exchange Online, Microsoft Defender for Office 365 (quarantine), Exchange Online PowerShell
-**Detection type:** Policy (user-level sender block in the gateway) enforced through an Exchange transport rule
-**Initial classification:** Quarantined; Microsoft 365 reported DMARC fail, DKIM fail, SPF permerror
-**Verdict:** False Positive. Root cause: a user's personal block on a legitimate vendor address in the gateway.
+- **Tooling:** INKY (third-party email security), Microsoft 365 / Exchange Online, Microsoft Defender for Office 365 (quarantine), Exchange Online PowerShell
+- **Detection type:** Policy (user-level sender block in the gateway) enforced through an Exchange transport rule
+- **Initial classification:** Quarantined; Microsoft 365 reported DMARC fail, DKIM fail, SPF permerror
+- **Verdict:** False Positive. Root cause: a user's personal block on a legitimate vendor address in the gateway.
 
 ## Alert Overview
 
-A user reported a missing reply from an external hospitality vendor in an ongoing booking thread. The message was in Microsoft 365 quarantine under a transport rule that enforces the email security gateway's verdict. The gateway labeled the sender as blocked.
+A user reported a missing reply from an external vendor in an ongoing email thread. The message was in Microsoft 365 quarantine under a transport rule that enforces the email security gateway's verdict. The gateway labeled the sender as blocked.
 
 The quarantine details in Microsoft 365 made it look worse than that:
 
@@ -94,7 +94,7 @@ The newsletter was released before its headers were reviewed, and it looked dang
 
 **8. Probable origin of the block**
 
-The vendor uses the same address for newsletters and for real correspondence. The most likely story is that the user blocked the newsletters, and the block also caught the vendor's replies about an active booking.
+The vendor uses the same address for newsletters and for real correspondence. The most likely story is that the user blocked the newsletters, and the block also caught the vendor's replies in an active thread.
 
 ## Verdict & Reasoning
 

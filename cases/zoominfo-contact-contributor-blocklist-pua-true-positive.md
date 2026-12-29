@@ -1,9 +1,9 @@
 # "Critical Ransomware" Alert That Was a Blocklisted Data-Harvesting App
 
-**Tooling:** SentinelOne EDR, Datto RMM
-**Detection type:** Static (User-Defined Blocklist), found by an on-demand scan
-**Initial classification:** Ransomware, Malicious confidence, Critical severity
-**Verdict:** True Positive (PUA, data harvesting), not ransomware
+- **Tooling:** SentinelOne EDR, Datto RMM
+- **Detection type:** Static (User-Defined Blocklist), found by an on-demand scan
+- **Initial classification:** Ransomware, Malicious confidence, Critical severity
+- **Verdict:** True Positive (PUA, data harvesting), not ransomware
 
 ## Alert Overview
 

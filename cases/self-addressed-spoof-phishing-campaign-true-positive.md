@@ -1,9 +1,9 @@
 # Self-Addressed Spoofs from Rented VPSes: Fake DocuSign and OAuth Phishing Campaign
 
-**Tooling:** Microsoft 365 / EOP, INKY, Microsoft Purview (compliance search), Exchange Online PowerShell
-**Detection type:** Email filter verdict (high-confidence phish) and gateway rules
-**Initial classification:** High-confidence phish, quarantined
-**Verdict:** True Positive (credential / OAuth phishing campaign)
+- **Tooling:** Microsoft 365 / EOP, INKY, Microsoft Purview (compliance search), Exchange Online PowerShell
+- **Detection type:** Email filter verdict (high-confidence phish) and gateway rules
+- **Initial classification:** High-confidence phish, quarantined
+- **Verdict:** True Positive (credential / OAuth phishing campaign)
 
 ## Alert Overview
 
@@ -31,7 +31,7 @@ From = To looked like a user emailing themselves, and that was my first read of 
    - an unfilled kit placeholder for the recipient's encoded email
    - repeated slashes and URL encoding layered over and over to slip past scanners
 6. **Same campaign.** Same organization, same self-addressed pattern, same hosting provider (different servers), same authentication failures, same base64-recipient behavior.
-7. **Alternative considered.** The organization uses outside developers who might run a sending server nobody added to SPF. That would explain the softfail, but not per-user self-addressing, DocuSign impersonation, scanner evasion, or kit placeholders. I asked for confirmation through the client anyway.
+7. **Alternative considered.** A legitimate third party might run a sending server nobody added to SPF. That would explain the softfail, but not per-user self-addressing, DocuSign impersonation, scanner evasion, or kit placeholders. I asked for confirmation anyway.
 
 ## Verdict & Reasoning
 
@@ -39,8 +39,8 @@ From = To looked like a user emailing themselves, and that was my first read of 
 
 ## Accepted Risk
 
-- Without Defender there's no click log. Message 1's user confirmed by phone that she didn't open or click it, and her sign-in logs were the backstop.
-- The developer question is still open with the client. Until it's answered, the blocking rule is scoped to unauthenticated mail only, so an authenticated legitimate sender isn't affected.
+- Without Defender there's no click log. Message 1's user confirmed by phone that they didn't open or click it, and their sign-in logs were the backstop.
+- The third-party sender question was unconfirmed at the time of writing. The blocking rule was scoped to unauthenticated mail only, so an authenticated legitimate sender wouldn't be affected.
 
 ## Response / Disposition
 

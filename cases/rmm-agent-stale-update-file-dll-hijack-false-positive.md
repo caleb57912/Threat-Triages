@@ -1,9 +1,9 @@
 # "DLL Hijacking" Alert on the RMM Agent Caused by a Leftover Update File
 
-**Tooling:** SentinelOne EDR (Behavioral AI), Datto RMM (PowerShell components, agent logs)
-**Detection type:** Behavioral AI, dynamic ("Application was hijacked by a suspicious DLL")
-**Initial classification:** Ransomware, Critical, confidence Suspicious
-**Verdict:** False Positive: a vendor-signed copy of an older version of the agent's own service binary, left behind by a previous agent update
+- **Tooling:** SentinelOne EDR (Behavioral AI), Datto RMM (PowerShell components, agent logs)
+- **Detection type:** Behavioral AI, dynamic ("Application was hijacked by a suspicious DLL")
+- **Initial classification:** Ransomware, Critical, confidence Suspicious
+- **Verdict:** False Positive: a vendor-signed copy of an older version of the agent's own service binary, left behind by a previous agent update
 
 ## Alert Overview
 
@@ -27,9 +27,11 @@ My first guess was an RMM automation running a PowerShell script. The process tr
 ## Investigation
 
 **1. Was anything new written to the agent folder around the alert?**
+
 I listed every file in the agent folder modified after the alert window, along with its hash and Authenticode status. Only the agent's log files came back. No new executables or DLLs had been written, so this wasn't an agent update happening at that moment.
 
 **2. What was the agent doing at that time?**
+
 The agent's archived log for the day of the alert showed:
 
 | Time | Agent log event |
@@ -43,6 +45,7 @@ The agent's archived log for the day of the alert showed:
 There was no update, no component run, and no PowerShell at the time of the detection. The agent engine started or reloaded about a minute before the alert. Every URL in the log pointed to the vendor's own update server.
 
 **3. Does the flagged file still exist, and where else is it?**
+
 I searched the agent folders and `C:\Windows\Temp` for the SHA256 from the alert. There was one match, the original `.update_tempfile`, still in place. Its **last-write date was weeks before the alert, and a day before SentinelOne was first installed on the device.** It wasn't dropped recently. It had been sitting there since the agent was installed or last updated.
 
 **4. What is the file?**
@@ -79,7 +82,7 @@ The cause of SentinelOne's "Not Signed" result wasn't confirmed. The on-device A
 - Remove the leftover `.update_tempfile`. It's an old copy and not the running service. If it's locked, leave it in place and add a **hash-only** exclusion for this one file instead.
 - **No path exclusion** for the agent folder. Excluding the whole RMM install path would blind the EDR to the one location where a real RMM compromise would show up.
 
-## Reusable Scripts
+### Reusable Scripts
 
 All of these were run as Datto RMM components, with variables at the top for the next incident.
 

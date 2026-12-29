@@ -1,9 +1,9 @@
 # System Optimizer Flagged as Ransomware by Behavioral AI
 
-**Tooling:** SentinelOne EDR (Behavioral AI, Dynamic detection, Detect-only policy)
-**Software:** CCleaner 7 (background service)
-**Initial classification:** Ransomware, Suspicious confidence
-**Verdict:** False Positive (confirmed with the customer)
+- **Tooling:** SentinelOne EDR (Behavioral AI)
+- **Detection type:** Behavioral AI, dynamic
+- **Initial classification:** Ransomware, Suspicious confidence (Detect-only policy)
+- **Verdict:** False Positive (confirmed with the customer)
 
 ## Alert Overview
 
@@ -25,9 +25,11 @@ Two details raised the stakes:
 ## Investigation
 
 **1. Process provenance and lifetime**
+
 The service ran from the vendor's standard Program Files install directory, launched by `services.exe` as a registered Windows service. It had been running since system boot, about two weeks before the detection. That pattern fits a persistent installed application, not a freshly dropped or injected payload.
 
 **2. Process tree (storyline)**
+
 Every child process lined up with a documented feature of the product:
 
 | Observed activity | Likely product feature |
@@ -37,15 +39,19 @@ Every child process lined up with a documented feature of the product:
 | `cmd.exe` → `Dism.exe` → `DismHost.exe` | Windows component store / update cleanup |
 
 **3. What was not there**
+
 No PowerShell or script hosts, no LOLBins (`rundll32`, `regsvr32`, `mshta`), no execution from user-writable paths like AppData or Temp, and no unexpected binaries. None of the classic tradecraft that would back up the ransomware or credential-theft labels appeared.
 
 **4. Indicator export**
+
 The threat export hit SentinelOne's event limit. Every one of the roughly 23,500 indicator rows was the same "Remote Memory Free" event between the service and `services.exe`, firing on a steady ~10-second interval. That regular cadence points to automated service polling. It also meant the export didn't cover the actual detection window, which had to be reviewed separately.
 
 **5. The browser extension trigger**
+
 The product includes a browser plugin manager that enables and disables extensions by editing browser preference files. That is exactly the behavior the detection described.
 
 **6. Challenging the ATT&CK mapping**
+
 Optimizer software touches browser data, credential stores, the registry, services, and scheduled tasks as part of normal operation, so a broad tactic mapping is expected. Kerberoasting does not apply on a non-domain host at all.
 
 ## Verdict & Reasoning
