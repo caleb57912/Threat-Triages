@@ -20,7 +20,7 @@ The email gateway flagged a forwarded notice from a vendor. A partner organizati
 2. **The flagged link.** It was a Sophos click-time protection wrapper. Its `u=` parameter base64-decoded to the vendor's standard "download Adobe Reader" page, which matched the visible link text exactly.
 3. **Whose rewriter?** This tenant doesn't use Sophos. The partner's Sophos Email rewrote the link when the original notice arrived there, and their forward carried the wrapped link along. The gateway saw adobe.com text on a sophos.com link and called it misleading.
 4. **Everything else in the message.** No other links, just two 1x1 tracking pixels: a read receipt from the partner's shared-inbox app at the top (their forward wrapper), and an Amazon SES open pixel at the bottom (the vendor's original). Both are well-known platform domains.
-5. **Content.** A routine release of unsold group cabins, sent in the usual window before sailing. No request for credentials, payment, banking changes or a callback.
+5. **Content.** A routine vendor notice, sent at the usual time for its type. No request for credentials, payment, banking changes or a callback.
 
 ## Verdict & Reasoning
 
